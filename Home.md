@@ -4,6 +4,7 @@ Welcome to the homebridge-http-switch wiki!
 Add your configurations so others can see working examples.
 
 1. Use case, A [Flo](https://www.meetflo.com)
+
 Here is the config I ended up with to control my Flo which turns on and off water to my home. Since it lacks open APIs, I used ifttt to change states of the unit and [apilio](http://apilio.io/) to store the state.
 
         {
