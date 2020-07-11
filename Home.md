@@ -33,7 +33,7 @@ Here is the config I ended up with to control my Flo which turns on and off wate
         }
 
 2. Use case, B [Flo (new)](https://www.meetflo.com)
-Flo is dropping their IFTTT integration so I had to use their API directly. Note I added a `statusPattern` 
+Flo is dropping their IFTTT integration so I had to use their API directly. Note I added a `statusPattern` which in this case matches either `home` or `sleep` states as ON and anything else (`away` in this case) as OFF.
 
 
         {
@@ -74,6 +74,6 @@ Flo is dropping their IFTTT integration so I had to use their API directly. Note
 	              "Content-Type": "application/json"
 	          }
 	      }
-	  },
+        },
 
 
