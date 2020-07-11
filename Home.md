@@ -31,3 +31,49 @@ Here is the config I ended up with to control my Flo which turns on and off wate
                 }
             }
         }
+
+2. Use case, B [Flo (new)](https://www.meetflo.com)
+Flo is dropping their IFTTT integration so I had to use their API directly. Note I added a `statusPattern` 
+
+
+        {
+	      "accessory": "HTTP-SWITCH",
+	      "name": "Flo",
+	      "switchType": "stateful",
+	      "statusCache": 10,
+	      "pullInterval": 5000,
+	      "debug": true,
+	      "statusPattern": "{.*\"target\".*\"(home|sleep)\".*}",
+	      "onUrl": {
+	          "url": "https://api-gw.meetflo.com/api/v2/locations/***/systemMode",
+	          "method": "POST",
+	          "headers": {
+	              "authorization": "***",
+	              "Content-Type": "application/json"
+	          },
+	          "body": {
+	              "target": "home"
+	          }
+	      },
+	      "offUrl": {
+	          "url": "https://api-gw.meetflo.com/api/v2/locations/***3/systemMode",
+	          "method": "POST",
+	          "headers": {
+	              "authorization": "***",
+	              "Content-Type": "application/json"
+	          },
+	          "body": {
+	              "target": "away"
+	          }
+	      },
+	      "statusUrl": {
+	          "url": "https://api-gw.meetflo.com/api/v2/locations/***?expand=",
+	          "method": "GET",
+	          "headers": {
+	              "authorization": "e****",
+	              "Content-Type": "application/json"
+	          }
+	      }
+	  },
+
+
