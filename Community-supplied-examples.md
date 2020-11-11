@@ -73,3 +73,39 @@ Flo is dropping their IFTTT integration so I had to use their API directly. Note
 	      }
         },
 
+3. Use case, [Yamaha NP controller](https://nl.yamaha.com/nl/products/audio_visual/apps/network_player_controller/index.html)
+
+Here is the config I ended up with to control my CRX-N560 which I can turn on/off with Homekit:
+
+
+        {
+            "accessory": "HTTP-SWITCH", 
+            "name": "Yamaha N560",
+            "switchType": "stateful",
+            "onUrl": {
+                "url": "http://[yourlocalip]/YamahaRemoteControl/ctrl",
+                "method": "POST",
+                "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?><YAMAHA_AV cmd=\"PUT\"><System><Power_Control><Power>On</Power></Power_Control></System></YAMAHA_AV>",
+                "headers": {
+                    "Content-Type": "text/xml"
+                }
+            },
+            "offUrl": {
+                "url": "http://[yourlocalip]/YamahaRemoteControl/ctrl",
+                "method": "POST",
+                "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?><YAMAHA_AV cmd=\"PUT\"><System><Power_Control><Power>Standby</Power></Power_Control></System></YAMAHA_AV>",
+                "headers": {
+                    "Content-Type": "text/xml"
+                }
+            },
+            "statusUrl": {
+                "url": "http://[yourlocalip]/YamahaRemoteControl/ctrl",
+                "method": "POST",
+                "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?><YAMAHA_AV cmd=\"GET\"><System><Basic_Status>GetParam</Basic_Status></System></YAMAHA_AV>",
+                "headers": {
+                    "Content-Type": "text/xml"
+                }
+            },
+            "statusPattern": "<Power>On</Power>",
+            "debug": true
+        }
