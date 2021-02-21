@@ -116,10 +116,11 @@ I can unlock my Kas Locks (striker and magnet) using the native Kas Cloud Web AP
 
 FACTORY_NAME is obtained from Kas Cloud app interface. It either starts with ‘SS’ or ‘UL’. Replace API_KEY with your API Key retrieved from the Kas Cloud App. Use the Static API Key, NOT the Dynamic API Key.
 
-{
+
+    {
     "accessory": "HTTP-SWITCH",
     "name": "Pedestrian Gate",
     "switchType": "stateless",
     "timeout": 15000,
     "onUrl": "https://cloud.kas.com.au/api/lockCommand/remoteUnlock/FACTORY_NAME/API_KEY"
-}
+    }
