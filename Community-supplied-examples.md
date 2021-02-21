@@ -109,3 +109,17 @@ Here is the config I ended up with to control my CRX-N560 which I can turn on/of
             "statusPattern": "<Power>On</Power>",
             "debug": true
         }
+
+3. Use case, [Kas Locks](https://support.kas.com.au/portal/en-gb/kb/articles/api-doc-console-kas)
+
+I can unlock my Kas Locks (striker and magnet) using the native Kas Cloud Web API in Homekit.
+
+FACTORY_NAME is obtained from Kas Cloud app interface. It either starts with ‘SS’ or ‘UL’. Replace API_KEY with your API Key retrieved from the Kas Cloud App. Use the Static API Key, NOT the Dynamic API Key.
+
+{
+    "accessory": "HTTP-SWITCH",
+    "name": "Pedestrian Gate",
+    "switchType": "stateless",
+    "timeout": 15000,
+    "onUrl": "https://cloud.kas.com.au/api/lockCommand/remoteUnlock/FACTORY_NAME/API_KEY"
+}
