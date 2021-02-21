@@ -118,9 +118,9 @@ FACTORY_NAME is obtained from Kas Cloud app interface. It either starts with ‘
 
 
     {
-    "accessory": "HTTP-SWITCH",
-    "name": "Pedestrian Gate",
-    "switchType": "stateless",
-    "timeout": 15000,
-    "onUrl": "https://cloud.kas.com.au/api/lockCommand/remoteUnlock/FACTORY_NAME/API_KEY"
+        "accessory": "HTTP-SWITCH",
+        "name": "Pedestrian Gate",
+        "switchType": "stateless",
+        "timeout": 15000,
+        "onUrl": "https://cloud.kas.com.au/api/lockCommand/remoteUnlock/FACTORY_NAME/API_KEY"
     }
