@@ -1,6 +1,6 @@
 This site is designate for people to share their configuration, so anybody can easily setup popular systems in a few minutes.
 
-# 1. [Flo](https://www.meetflo.com)
+## 1. [Flo](https://www.meetflo.com)
 
 Here is the config I ended up with to control my Flo which turns on and off water to my home. Since it lacks open APIs, I used ifttt to change states of the unit and [apilio](http://apilio.io/) to store the state.
 
@@ -29,7 +29,7 @@ Here is the config I ended up with to control my Flo which turns on and off wate
             }
         }
 
-# 2. [Flo (new)](https://www.meetflo.com)
+## 2. [Flo (new)](https://www.meetflo.com)
 Flo is dropping their IFTTT integration so I had to use their API directly. Note I added a `statusPattern` which in this case matches either `home` or `sleep` states as ON and anything else (`away` in this case) as OFF.
 
 
@@ -73,7 +73,7 @@ Flo is dropping their IFTTT integration so I had to use their API directly. Note
 	      }
         },
 
-# 3. [Yamaha NP controller](https://nl.yamaha.com/nl/products/audio_visual/apps/network_player_controller/index.html)
+## 3. [Yamaha NP controller](https://nl.yamaha.com/nl/products/audio_visual/apps/network_player_controller/index.html)
 
 Here is the config I ended up with to control my CRX-N560 which I can turn on/off with Homekit:
 
@@ -110,7 +110,7 @@ Here is the config I ended up with to control my CRX-N560 which I can turn on/of
             "debug": true
         }
 
-# 4. [Kas Locks](https://support.kas.com.au/portal/en-gb/kb/articles/api-doc-console-kas)
+## 4. [Kas Locks](https://support.kas.com.au/portal/en-gb/kb/articles/api-doc-console-kas)
 
 I can unlock my Kas Locks (striker and magnet) using the native Kas Cloud Web API in Homekit.
 
