@@ -136,6 +136,8 @@ Replace [API_KEY] with your API Key retrieved from the Kas Cloud App. Use the St
 
 ## 5. IFTT NAS Example
 
+Taken from [homebridge-http-switch#103](https://github.com/Supereg/homebridge-http-switch/issues/103).
+
 ```json
 {
     "accessory": "HTTP-SWITCH",
@@ -158,6 +160,77 @@ Replace [API_KEY] with your API Key retrieved from the Kas Cloud App. Use the St
             "value1": "🔥  NAS is running hot 🔥",
             "value2": "temperature is over 95",
             "value3": "https://sflanders.net/wp-content/uploads/2015/11/synology-150x150.png"
+        }
+    }
+}
+```
+
+## 6. Yamaha Receiver
+
+Taken from [homebridge-http-switch#105](https://github.com/Supereg/homebridge-http-switch/issues/105).
+
+```json
+{
+    "accessory": "HTTP-SWITCH",
+    "name": "Yamaha TEST",
+    "switchType": "stateful",
+    "onUrl": {
+        "method": "POST",
+        "headers": {
+            "Content-Type": "text/xml"
+        },
+        "url": "http://192.168.1.20:80/YamahaRemoteControl/ctrl",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><YAMAHA_AV cmd=\"PUT\"><Main_Zone><Power_Control><Power>On</Power></Power_Control></Main_Zone></YAMAHA_AV>"
+    },
+    "offUrl": {
+        "method": "POST",
+        "headers": {
+            "Content-Type": "text/xml"
+        },
+        "url": "http://192.168.1.20:80/YamahaRemoteControl/ctrl",
+        "body": "<?xml version= \"1.0\" encoding=\"UTF-8\"?><YAMAHA_AV cmd=\"PUT\"><Main_Zone><Power_Control><Power>Standby</Power></Power_Control></Main_Zone></YAMAHA_AV>"
+    },
+    "statusUrl": {
+        "method": "POST",
+        "headers": {
+            "Content-Type": "text/xml"
+        },
+        "url": "http://192.168.1.20:80/YamahaRemoteControl/ctrl",
+        "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?><YAMAHA_AV cmd=\"GET\"><Main_Zone><Basic_Status>GetParam</Basic_Status></Main_Zone></YAMAHA_AV>"
+    },
+    "statusPattern": "<Power>On</Power>",
+    "debug": true,
+    "pullInterval": 3000
+}
+```
+
+## 8. ntfy.sh
+
+Taken from [homebridge-http-switch#113](https://github.com/Supereg/homebridge-http-switch/issues/113).
+
+```json
+{
+    "accessory": "HTTP-SWITCH",
+    "name": "JSONTest",
+    "switchType": "stateless",
+    "serialNumber": "SW002",
+    "timeout": 1000,
+    "debug": true,
+    "method": "POST",
+    "onUrl":
+    {
+        "url": "https://ntfy.sh/",
+        "method": "POST",
+        "headers":
+        {
+            "Content-Type": "application/json"
+        },
+        "body":
+        {
+            "topic": "your_topic",
+            "title": "🔥  NAS is running hot 🔥",
+            "message": "temperature is over 95",
+            "attach": "https://sflanders.net/wp-content/uploads/2015/11/synology-150x150.png"
         }
     }
 }
